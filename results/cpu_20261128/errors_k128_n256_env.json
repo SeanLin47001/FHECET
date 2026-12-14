@@ -1,0 +1,66 @@
+{
+ "environment": {
+  "time": "2026-11-28T08:49:48",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_count": 64,
+  "python": "3.12.3",
+  "numpy": "1.26.4",
+  "threads_env": {
+   "OMP_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null
+  },
+  "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz",
+  "Thread(s) per core": "2",
+  "Core(s) per socket": "16",
+  "Socket(s)": "2",
+  "MemTotal": "197675120 kB",
+  "blas": "blas",
+  "threadpools": [
+   {
+    "internal_api": "openblas",
+    "num_threads": 64,
+    "version": "0.3.26"
+   }
+  ]
+ },
+ "args": {
+  "cmd": "errors",
+  "n": [
+   256
+  ],
+  "logq": [
+   32,
+   64
+  ],
+  "helpers": 10,
+  "r": 1,
+  "lam": 128,
+  "m": "lemma7",
+  "sigma": 3.2,
+  "bound": null,
+  "auth": "hmac",
+  "seed": null,
+  "threads": null,
+  "out": "results/20261128_054030",
+  "tag": "k128_n256",
+  "kappa_list": [
+   128
+  ],
+  "trials": 50,
+  "scenarios": [
+   "fresh",
+   "add",
+   "mulconst",
+   "mul"
+  ],
+  "delta": [
+   "random",
+   "half",
+   "one"
+  ],
+  "ct_reuse": 10
+ }
+}

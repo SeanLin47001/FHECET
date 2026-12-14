@@ -1,0 +1,26 @@
+=== 2026-12-12 14:46:17 run_1212.sh started
+=== 2026-12-12 14:46:17 start selftest
+=== 2026-12-12 14:46:27 end selftest (exit 0)
+=== 2026-12-12 14:46:27 start bigcheck_n2900
+=== 2026-12-12 14:46:32 end bigcheck_n2900 (exit 1)
+bigcheck failed: stop
+=== 2026-12-12 15:00:31 run_1212.sh started
+=== 2026-12-12 15:00:31 start selftest
+=== 2026-12-12 15:00:46 end selftest (exit 0)
+=== 2026-12-12 15:00:46 start bigcheck_n2900
+=== 2026-12-12 15:02:47 end bigcheck_n2900 (exit 0)
+=== 2026-12-12 15:02:47 start timing_n1400_k256
+=== 2026-12-12 15:03:19 end timing_n1400_k256 (exit 0)
+=== 2026-12-12 15:03:19 start timing_n2900_k256
+=== 2026-12-12 15:13:20 end timing_n2900_k256 (exit 0)
+=== 2026-12-12 15:13:20 start depth_n1400_k256
+=== 2026-12-12 15:15:36 end depth_n1400_k256 (exit 0)
+=== 2026-12-12 15:15:36 start depth_n2900_k256
+=== 2026-12-12 15:51:06 end depth_n2900_k256 (exit 0)
+=== 2026-12-12 15:51:06 start errors_n1400
+=== 2026-12-12 16:18:02 end errors_n1400 (exit 0)
+=== 2026-12-12 16:18:02 start errors_n2900_k256
+=== 2026-12-12 18:33:08 end errors_n2900_k256 (exit 0)
+=== 2026-12-12 18:33:08 start summary
+=== 2026-12-12 18:33:10 end summary (exit 0)
+=== 2026-12-12 18:33:10 run_1212.sh finished

@@ -1,0 +1,34 @@
+n=256 q=2^32 kappa=128 fresh    FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 9.216e-04  max|e_Delta| 1053  Dec 5/5
+n=256 q=2^32 kappa=128 fresh    FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 911  Dec 5/5
+n=256 q=2^32 kappa=128 fresh    FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1047  Dec 5/5
+n=256 q=2^32 kappa=128 fresh    FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 946  Dec 5/5
+n=256 q=2^32 kappa=128 add      FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 1.137e-03  max|e_Delta| 1167  Dec 5/5
+n=256 q=2^32 kappa=128 add      FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1301  Dec 5/5
+n=256 q=2^32 kappa=128 add      FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1200  Dec 5/5
+n=256 q=2^32 kappa=128 add      FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1253  Dec 5/5
+n=256 q=2^32 kappa=128 mulconst FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2.672e-03  max|e_Delta| 2889  Dec 5/5
+n=256 q=2^32 kappa=128 mulconst FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 2989  Dec 5/5
+n=256 q=2^32 kappa=128 mulconst FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 2907  Dec 5/5
+n=256 q=2^32 kappa=128 mulconst FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 3271  Dec 5/5
+n=256 q=2^32 kappa=128 mul      FN (t = mu)      failures 23/50 (rate 0.46, 95% CI [0.33, 0.596])  bound 7.009e-01  max|e_Delta| 202987  Dec 5/5
+n=256 q=2^32 kappa=128 mul      FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 192668  Dec 5/5
+n=256 q=2^32 kappa=128 mul      FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 183309  Dec 5/5
+n=256 q=2^32 kappa=128 mul      FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 192732  Dec 5/5
+n=256 q=2^64 kappa=128 fresh    FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 4.263e-13  max|e_Delta| 1418  Dec 5/5
+n=256 q=2^64 kappa=128 fresh    FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1536  Dec 5/5
+n=256 q=2^64 kappa=128 fresh    FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1381  Dec 5/5
+n=256 q=2^64 kappa=128 fresh    FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1432  Dec 5/5
+n=256 q=2^64 kappa=128 add      FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 6.225e-13  max|e_Delta| 1848  Dec 5/5
+n=256 q=2^64 kappa=128 add      FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1887  Dec 5/5
+n=256 q=2^64 kappa=128 add      FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 1854  Dec 5/5
+n=256 q=2^64 kappa=128 add      FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 2029  Dec 5/5
+n=256 q=2^64 kappa=128 mulconst FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 6.063e-12  max|e_Delta| 11925  Dec 5/5
+n=256 q=2^64 kappa=128 mulconst FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 12777  Dec 5/5
+n=256 q=2^64 kappa=128 mulconst FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 13939  Dec 5/5
+n=256 q=2^64 kappa=128 mulconst FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 12868  Dec 5/5
+n=256 q=2^64 kappa=128 mul      FN (t = mu)      failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2.782e-09  max|e_Delta| 2005013  Dec 5/5
+n=256 q=2^64 kappa=128 mul      FP (delta = random) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 2021365  Dec 5/5
+n=256 q=2^64 kappa=128 mul      FP (delta = half) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 2015278  Dec 5/5
+n=256 q=2^64 kappa=128 mul      FP (delta = one) failures 0/50 (rate 0, 95% CI [0, 0.0714])  bound 2^-74.9  max|e_Delta| 2015415  Dec 5/5
+
+written: results/20261128_054030/errors_k128_n256.csv

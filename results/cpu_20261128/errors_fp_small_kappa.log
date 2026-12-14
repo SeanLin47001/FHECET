@@ -1,0 +1,10 @@
+n=64 q=2^32 kappa=4 fresh    FN (t = mu)      failures 0/2000 (rate 0, 95% CI [0, 0.00192])  bound 7.747e-06  max|e_Delta| 572  Dec 100/100
+n=64 q=2^32 kappa=4 fresh    FP (delta = random) failures 106/2000 (rate 0.053, 95% CI [0.044, 0.0637])  bound 2^-2.3  max|e_Delta| 568  Dec 100/100
+n=64 q=2^32 kappa=4 fresh    FP (delta = half) failures 133/2000 (rate 0.0665, 95% CI [0.0564, 0.0783])  bound 2^-2.3  max|e_Delta| 589  Dec 100/100
+n=64 q=2^32 kappa=4 fresh    FP (delta = one) failures 116/2000 (rate 0.058, 95% CI [0.0486, 0.0691])  bound 2^-2.3  max|e_Delta| 662  Dec 100/100
+n=64 q=2^32 kappa=8 fresh    FN (t = mu)      failures 0/2000 (rate 0, 95% CI [0, 0.00192])  bound 1.548e-05  max|e_Delta| 551  Dec 100/100
+n=64 q=2^32 kappa=8 fresh    FP (delta = random) failures 8/2000 (rate 0.004, 95% CI [0.00203, 0.00787])  bound 2^-4.7  max|e_Delta| 597  Dec 100/100
+n=64 q=2^32 kappa=8 fresh    FP (delta = half) failures 13/2000 (rate 0.0065, 95% CI [0.0038, 0.0111])  bound 2^-4.7  max|e_Delta| 570  Dec 100/100
+n=64 q=2^32 kappa=8 fresh    FP (delta = one) failures 0/2000 (rate 0, 95% CI [0, 0.00192])  bound 2^-4.7  max|e_Delta| 565  Dec 100/100
+
+written: results/20261128_054030/errors_fp_small_kappa.csv

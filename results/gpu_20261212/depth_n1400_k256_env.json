@@ -1,0 +1,81 @@
+{
+ "environment": {
+  "time": "2026-12-12T15:13:22",
+  "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_count": 64,
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "threads_env": {
+   "OMP_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null
+  },
+  "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz",
+  "Thread(s) per core": "2",
+  "Core(s) per socket": "16",
+  "Socket(s)": "2",
+  "MemTotal": "197675120 kB",
+  "blas": "scipy-openblas",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "gpu": "NVIDIA RTX A6000",
+  "gpu_capability": "8.6",
+  "gpu_memory_total_GB": 50.9,
+  "gpu_memory_free_GB": 50.54,
+  "gemm": "int8 tensor cores (torch._int_mm), right factor column-major, inner dimension in one piece, 4096 columns per block",
+  "gemm_probe_tops": 211.06987197114978,
+  "block_cols": 4096,
+  "cpu_threads_for_hashing": 32,
+  "loadavg": [
+   2.86865234375,
+   2.00634765625,
+   1.35400390625
+  ],
+  "nvidia_smi": {
+   "gpu": "NVIDIA RTX A6000, 595.91.07, 348 MiB, 49140 MiB, 6 %",
+   "processes": "2056927, python3, 338 MiB"
+  }
+ },
+ "args": {
+  "cmd": "depth",
+  "n": [
+   1400
+  ],
+  "logq": [
+   32
+  ],
+  "helpers": 10,
+  "r": 1,
+  "lam": 128,
+  "m": "lemma7",
+  "sigma": 3.2,
+  "bound": null,
+  "seed": 121204,
+  "out": "results_1212",
+  "tag": "n1400_k256",
+  "device": "cuda:0",
+  "gemm": "auto",
+  "block_cols": null,
+  "reprobe": false,
+  "gemm_config": null,
+  "cpu_threads": 0,
+  "oom_retries": 30,
+  "oom_wait": 120,
+  "kappa": [
+   256
+  ],
+  "auth": "none",
+  "keys": 3,
+  "max_depth": 2,
+  "leaf": "one",
+  "small_max": 3,
+  "delta": [
+   "one",
+   "random"
+  ],
+  "trials_eq": 200,
+  "trials_neq": 100
+ }
+}

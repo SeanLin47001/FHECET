@@ -1,0 +1,38 @@
+choosing the configuration of the int8 products (every candidate runs in its own process):
+  right factor column-major, inner dimension in one piece, 4096 columns per block: exact for all 11 products (largest 2912 x 185960 x 4096: 150 x 10^12 int8 operations/s)
+environment: {"time": "2026-12-12T15:00:48", "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39", "machine": "x86_64", "processor": "x86_64", "cpu_count": 64, "python": "3.12.3", "numpy": "2.5.5", "threads_env": {"OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null, "MKL_NUM_THREADS": null}, "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz", "Thread(s) per core": "2", "Core(s) per socket": "16", "Socket(s)": "2", "MemTotal": "197675120 kB", "blas": "scipy-openblas", "torch": "2.15.0+cu132", "torch_cuda": "13.2", "gpu": "NVIDIA RTX A6000", "gpu_capability": "8.6", "gpu_memory_total_GB": 50.9, "gpu_memory_free_GB": 50.54, "gemm": "int8 tensor cores (torch._int_mm), right factor column-major, inner dimension in one piece, 4096 columns per block", "gemm_probe_tops": 149.69411825844256, "block_cols": 4096, "cpu_threads_for_hashing": 32, "loadavg": [0.3701171875, 0.279296875, 0.4990234375], "nvidia_smi": {"gpu": "NVIDIA RTX A6000, 595.91.07, 348 MiB, 49140 MiB, 6 %", "processes": "2055028, python3, 338 MiB"}}
+products on the GPU: int8 tensor cores (torch._int_mm), right factor column-major, inner dimension in one piece, 4096 columns per block (probe: 150 x 10^12 int8 operations/s)
+
+=== bigcheck: n = 2900, q = 2^64, N = 185664, m = 185956, ell = 10, kappa = 256 ===
+  ciphertext 4.31 GB; one test moves 86.3 GB (offline user->helpers 43.2 GB, online CSP->helpers 43.1 GB)
+  GPU memory: about 23.3 GB needed at the peak, 50.5 GB free of 50.9 GB
+  Setup                                              0.63 s
+  key: |sum e_i| = 0.92 sqrt(m) sigma
+  Enc                                               11.62 s
+  [ok] Dec(Enc(mu)) = mu
+  [ok] Lemma 1: noise of a fresh ciphertext at most m B (max |e| = 2^11.8)
+  Enc (second)                                      11.70 s
+  Add                                                0.02 s
+  [ok] Dec(Add) = mu_1 + mu_2
+  Enc (bit 1)                                       11.78 s
+  Mul                                               12.61 s
+  [ok] Dec(Mul) = 1 * mu_2
+  [ok] Mul: 4 random columns equal the exact CPU product (7 s on the CPU)
+  noise after one multiplication: max |e| = 2^25.8, ||e||_2 = 2^34.6; Theorem 2 bound for a test of this product (noise of c_t ignored): 5.73e-07
+  MulConst                                           0.80 s
+  [ok] Dec(MulConst) = alpha mu_1
+  [ok] MulConst: one L-column block equals the exact CPU product
+  TestParmGen                                       17.80 s  (encryption of t 11.9 s, serialization and tags 5.9 s)
+  TestTrapGen (one helper)                           4.58 s  (verify 4.54 s on the CPU, compute 0.041 s on the GPU)
+  TestParmGen                                       17.85 s  (encryption of t 11.9 s, serialization and tags 5.9 s)
+  TestTrapGen (one helper)                           4.46 s  (verify 4.42 s on the CPU, compute 0.041 s on the GPU)
+  [ok] Test with authentication: True for t = mu, False for t = mu + 1
+  [ok] Test as in the experiments (shared c - c_t, no tags): True 5 times
+  one test in the experiments errors and depth       0.22 s
+  GPU memory peak (allocated): 23.11 GB
+
+projected durations (from the times above; other users of the GPU make everything slower):
+  timing, 1 + 5 repetitions: about 9.8 min
+  depth 0..3, 3 keys, 200 + 2 x 100 tests per depth: about 34.3 min
+  errors, 3 keys x 4 circuits x (600 + 3 x 200) tests, --ct-reuse 100: about 2.2 h
+BIGCHECK PASSED

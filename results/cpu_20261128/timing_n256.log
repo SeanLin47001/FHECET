@@ -1,0 +1,114 @@
+environment: {"time": "2026-11-28T05:41:31", "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39", "machine": "x86_64", "processor": "x86_64", "cpu_count": 64, "python": "3.12.3", "numpy": "1.26.4", "threads_env": {"OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null, "MKL_NUM_THREADS": null}, "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz", "Thread(s) per core": "2", "Core(s) per socket": "16", "Socket(s)": "2", "MemTotal": "197675120 kB", "blas": "blas", "threadpools": [{"internal_api": "openblas", "num_threads": 64, "version": "0.3.26"}]}
+
+=== n = 256, q = 2^16, N = 4112, m = 4394, ell = 10, kappa = 128, r = 1 ===
+  Setup                                                mean       6.377 ms  std      1.092  min       5.105  (reps 10)
+  Enc                                                  mean      77.880 ms  std      2.596  min      74.959  (reps 10)
+  Dec                                                  mean       0.110 ms  std      0.034  min       0.088  (reps 10)
+  Add                                                  mean       2.025 ms  std      0.176  min       1.857  (reps 10)
+  Mul                                                  mean     112.426 ms  std     13.583  min     100.899  (reps 10)
+  MulConst                                             mean       5.947 ms  std      0.464  min       5.486  (reps 10)
+  TestParmGen.masks_and_sigma                          mean       4.932 ms  std      1.805  min       3.119  (reps 20)
+  TestParmGen.reference_hash                           mean       0.850 ms  std      0.250  min       0.506  (reps 20)
+  TestParmGen.enc_t                                    mean      89.995 ms  std     23.405  min      75.652  (reps 20)
+  TestParmGen.auth                                     mean      15.104 ms  std      0.164  min      14.788  (reps 20)
+  TestParmGen.offline_steps_1_3                        mean       5.782 ms  std      2.032  min       3.650  (reps 20)
+  TestParmGen.total                                    mean     110.882 ms  std     24.492  min      94.199  (reps 20)
+  TestTrapGen (one helper)                             mean      14.231 ms  std      0.419  min      13.869  (reps 20)
+  TestTrapGen (all helpers, sequential)                mean     142.307 ms  std      4.193  min     138.695  (reps 20)
+  Test                                                 mean       0.065 ms  std      0.006  min       0.058  (reps 20)
+  Baseline: user decrypts (Dec + compare)              mean       0.045 ms  std      0.004  min       0.041  (reps 10)
+  Baseline: threshold decryption without smudging      mean       0.090 ms  std      0.008  min       0.085  (reps 10)
+  check: Dec correct (fresh)                           10 / 10
+  check: Dec correct (Add)                             10 / 10
+  check: Dec correct (Mul, mu_1 in {0,1})              1 / 10
+  check: Dec correct (MulConst)                        10 / 10
+  check: Test outcome for t = mu                       0 / 10
+  check: Test outcome for t = mu + 1                   10 / 10
+  communication (bytes):
+    ciphertext_c                                                2113568  (2.114 MB)
+    Delta_helper_j (P_j, Sigma, c_t, id, tag)                   2253424  (2.253 MB)
+    Delta_CSP (id, h)                                                32  (0.000 MB)
+    w_j                                                             256  (0.000 MB)
+    offline user->helpers (all ell)                            22534240  (22.534 MB)
+    online CSP->helpers (all ell)                              21135680  (21.136 MB)
+    online helpers->CSP (all ell)                                  2560  (0.003 MB)
+    baseline user-decrypt CSP->user                                8224  (0.008 MB)
+    baseline threshold-decrypt CSP->helpers (all ell)             82240  (0.082 MB)
+    baseline threshold-decrypt helpers->CSP (all ell)               320  (0.000 MB)
+  estimated online latency of one test at 1000 Mbit/s: 183.4 ms (helpers in parallel)
+
+=== n = 256, q = 2^32, N = 8224, m = 8508, ell = 10, kappa = 128, r = 1 ===
+  Setup                                                mean       9.270 ms  std      0.526  min       8.517  (reps 10)
+  Enc                                                  mean     331.051 ms  std      8.863  min     322.295  (reps 10)
+  Dec                                                  mean       0.143 ms  std      0.006  min       0.136  (reps 10)
+  Add                                                  mean       5.138 ms  std      0.390  min       4.467  (reps 10)
+  Mul                                                  mean     439.884 ms  std     26.451  min     411.575  (reps 10)
+  MulConst                                             mean      14.402 ms  std      0.705  min      13.535  (reps 10)
+  TestParmGen.masks_and_sigma                          mean       8.846 ms  std      3.135  min       5.712  (reps 20)
+  TestParmGen.reference_hash                           mean       1.871 ms  std      0.338  min       1.355  (reps 20)
+  TestParmGen.enc_t                                    mean     331.822 ms  std     11.673  min     310.444  (reps 20)
+  TestParmGen.auth                                     mean      36.702 ms  std      0.927  min      34.234  (reps 20)
+  TestParmGen.offline_steps_1_3                        mean      10.717 ms  std      3.454  min       7.135  (reps 20)
+  TestParmGen.total                                    mean     379.240 ms  std     14.078  min     354.139  (reps 20)
+  TestTrapGen (one helper)                             mean      30.841 ms  std      1.032  min      29.919  (reps 20)
+  TestTrapGen (all helpers, sequential)                mean     308.407 ms  std     10.325  min     299.194  (reps 20)
+  Test                                                 mean       0.076 ms  std      0.004  min       0.068  (reps 20)
+  Baseline: user decrypts (Dec + compare)              mean       0.066 ms  std      0.003  min       0.064  (reps 10)
+  Baseline: threshold decryption without smudging      mean       0.143 ms  std      0.004  min       0.137  (reps 10)
+  check: Dec correct (fresh)                           10 / 10
+  check: Dec correct (Add)                             10 / 10
+  check: Dec correct (Mul, mu_1 in {0,1})              10 / 10
+  check: Dec correct (MulConst)                        10 / 10
+  check: Test outcome for t = mu                       10 / 10
+  check: Test outcome for t = mu + 1                   10 / 10
+  communication (bytes):
+    ciphertext_c                                                8454272  (8.454 MB)
+    Delta_helper_j (P_j, Sigma, c_t, id, tag)                   8750384  (8.750 MB)
+    Delta_CSP (id, h)                                                32  (0.000 MB)
+    w_j                                                             512  (0.001 MB)
+    offline user->helpers (all ell)                            87503840  (87.504 MB)
+    online CSP->helpers (all ell)                              84542720  (84.543 MB)
+    online helpers->CSP (all ell)                                  5120  (0.005 MB)
+    baseline user-decrypt CSP->user                               32896  (0.033 MB)
+    baseline threshold-decrypt CSP->helpers (all ell)            328960  (0.329 MB)
+    baseline threshold-decrypt helpers->CSP (all ell)              1280  (0.001 MB)
+  estimated online latency of one test at 1000 Mbit/s: 707.3 ms (helpers in parallel)
+
+=== n = 256, q = 2^64, N = 16448, m = 16734, ell = 10, kappa = 128, r = 1 ===
+  Setup                                                mean      35.354 ms  std      4.114  min      33.520  (reps 10)
+  Enc                                                  mean    2371.266 ms  std     49.336  min    2286.455  (reps 10)
+  Dec                                                  mean       0.228 ms  std      0.004  min       0.219  (reps 10)
+  Add                                                  mean      10.601 ms  std      0.173  min      10.373  (reps 10)
+  Mul                                                  mean    5940.625 ms  std    119.269  min    5660.153  (reps 10)
+  MulConst                                             mean      94.886 ms  std      5.733  min      88.196  (reps 10)
+  TestParmGen.masks_and_sigma                          mean      15.675 ms  std      3.964  min      14.033  (reps 20)
+  TestParmGen.reference_hash                           mean       3.620 ms  std      0.694  min       3.001  (reps 20)
+  TestParmGen.enc_t                                    mean    2417.109 ms  std     65.672  min    2286.030  (reps 20)
+  TestParmGen.auth                                     mean      88.199 ms  std      2.321  min      79.362  (reps 20)
+  TestParmGen.offline_steps_1_3                        mean      19.295 ms  std      4.165  min      17.251  (reps 20)
+  TestParmGen.total                                    mean    2524.603 ms  std     65.502  min    2390.903  (reps 20)
+  TestTrapGen (one helper)                             mean      93.901 ms  std      9.330  min      89.932  (reps 20)
+  TestTrapGen (all helpers, sequential)                mean     939.013 ms  std     93.299  min     899.321  (reps 20)
+  Test                                                 mean       0.070 ms  std      0.009  min       0.064  (reps 20)
+  Baseline: user decrypts (Dec + compare)              mean       0.109 ms  std      0.018  min       0.098  (reps 10)
+  Baseline: threshold decryption without smudging      mean       0.223 ms  std      0.047  min       0.205  (reps 10)
+  check: Dec correct (fresh)                           10 / 10
+  check: Dec correct (Add)                             10 / 10
+  check: Dec correct (Mul, mu_1 in {0,1})              10 / 10
+  check: Dec correct (MulConst)                        10 / 10
+  check: Test outcome for t = mu                       10 / 10
+  check: Test outcome for t = mu + 1                   10 / 10
+  communication (bytes):
+    ciphertext_c                                               33817088  (33.817 MB)
+    Delta_helper_j (P_j, Sigma, c_t, id, tag)                  34475056  (34.475 MB)
+    Delta_CSP (id, h)                                                32  (0.000 MB)
+    w_j                                                            1024  (0.001 MB)
+    offline user->helpers (all ell)                           344750560  (344.751 MB)
+    online CSP->helpers (all ell)                             338170880  (338.171 MB)
+    online helpers->CSP (all ell)                                 10240  (0.010 MB)
+    baseline user-decrypt CSP->user                              131584  (0.132 MB)
+    baseline threshold-decrypt CSP->helpers (all ell)           1315840  (1.316 MB)
+    baseline threshold-decrypt helpers->CSP (all ell)              5120  (0.005 MB)
+  estimated online latency of one test at 1000 Mbit/s: 2799.4 ms (helpers in parallel)
+
+written: results/20261128_054030/timing_n256.{csv,json}, comm_n256.csv

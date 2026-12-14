@@ -1,0 +1,915 @@
+choosing the configuration of the int8 products (every candidate runs in its own process):
+  right factor column-major, inner dimension in one piece, 4096 columns per block: exact for all 11 products (largest 1408 x 45120 x 4096: 211 x 10^12 int8 operations/s)
+environment: {"time": "2026-12-12T15:51:08", "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39", "machine": "x86_64", "processor": "x86_64", "cpu_count": 64, "python": "3.12.3", "numpy": "2.5.5", "threads_env": {"OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null, "MKL_NUM_THREADS": null}, "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz", "Thread(s) per core": "2", "Core(s) per socket": "16", "Socket(s)": "2", "MemTotal": "197675120 kB", "blas": "scipy-openblas", "torch": "2.15.0+cu132", "torch_cuda": "13.2", "gpu": "NVIDIA RTX A6000", "gpu_capability": "8.6", "gpu_memory_total_GB": 50.9, "gpu_memory_free_GB": 50.54, "gemm": "int8 tensor cores (torch._int_mm), right factor column-major, inner dimension in one piece, 4096 columns per block", "gemm_probe_tops": 211.06987197114978, "block_cols": 4096, "cpu_threads_for_hashing": 32, "loadavg": [1.0, 1.0283203125, 1.05859375], "nvidia_smi": {"gpu": "NVIDIA RTX A6000, 595.91.07, 348 MiB, 49140 MiB, 6 %", "processes": "2060326, python3, 338 MiB"}}
+
+=== errors: n = 1400, q = 2^32, N = 44832, m = 45120, kappa = 128, 3 keys ===
+  GPU memory: about 3.2 GB needed at the peak, 50.5 GB free of 50.9 GB
+  key 1 of 3: |sum e_i| = 0.62 sqrt(m) sigma
+    fresh FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    fresh FN (t = mu): 100 / 1000 tests, 0 failures, 4 s
+    fresh FN (t = mu): 150 / 1000 tests, 1 failures, 6 s
+    fresh FN (t = mu): 200 / 1000 tests, 1 failures, 7 s
+    fresh FN (t = mu): 250 / 1000 tests, 1 failures, 9 s
+    fresh FN (t = mu): 300 / 1000 tests, 1 failures, 11 s
+    fresh FN (t = mu): 350 / 1000 tests, 1 failures, 13 s
+    fresh FN (t = mu): 400 / 1000 tests, 2 failures, 15 s
+    fresh FN (t = mu): 450 / 1000 tests, 2 failures, 16 s
+    fresh FN (t = mu): 500 / 1000 tests, 2 failures, 18 s
+    fresh FN (t = mu): 550 / 1000 tests, 2 failures, 20 s
+    fresh FN (t = mu): 600 / 1000 tests, 2 failures, 22 s
+    fresh FN (t = mu): 650 / 1000 tests, 2 failures, 24 s
+    fresh FN (t = mu): 700 / 1000 tests, 2 failures, 26 s
+    fresh FN (t = mu): 750 / 1000 tests, 2 failures, 27 s
+    fresh FN (t = mu): 800 / 1000 tests, 2 failures, 29 s
+    fresh FN (t = mu): 850 / 1000 tests, 3 failures, 31 s
+    fresh FN (t = mu): 900 / 1000 tests, 3 failures, 33 s
+    fresh FN (t = mu): 950 / 1000 tests, 3 failures, 35 s
+    fresh FN (t = mu): 1000 / 1000 tests, 3 failures, 36 s
+  n=1400 q=2^32 kappa=128 key 1 fresh    FN (t = mu)      failures 3/1000 (rate 0.003, 95% CI [0.00102, 0.00878])  bound 4.980e-03  max|e_Delta| 2^11.2  Dec 20/20  (36 s)
+    fresh FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = random): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = random): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 1 fresh    FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.2  Dec 4/4  (7 s)
+    fresh FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = half): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = half): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 1 fresh    FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.2  Dec 4/4  (7 s)
+    fresh FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = one): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = one): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 1 fresh    FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.2  Dec 4/4  (7 s)
+    add FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    add FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    add FN (t = mu): 150 / 1000 tests, 1 failures, 6 s
+    add FN (t = mu): 200 / 1000 tests, 2 failures, 8 s
+    add FN (t = mu): 250 / 1000 tests, 2 failures, 10 s
+    add FN (t = mu): 300 / 1000 tests, 2 failures, 12 s
+    add FN (t = mu): 350 / 1000 tests, 3 failures, 14 s
+    add FN (t = mu): 400 / 1000 tests, 3 failures, 16 s
+    add FN (t = mu): 450 / 1000 tests, 3 failures, 18 s
+    add FN (t = mu): 500 / 1000 tests, 3 failures, 20 s
+    add FN (t = mu): 550 / 1000 tests, 3 failures, 22 s
+    add FN (t = mu): 600 / 1000 tests, 4 failures, 24 s
+    add FN (t = mu): 650 / 1000 tests, 4 failures, 26 s
+    add FN (t = mu): 700 / 1000 tests, 4 failures, 28 s
+    add FN (t = mu): 750 / 1000 tests, 4 failures, 30 s
+    add FN (t = mu): 800 / 1000 tests, 4 failures, 32 s
+    add FN (t = mu): 850 / 1000 tests, 5 failures, 34 s
+    add FN (t = mu): 900 / 1000 tests, 5 failures, 36 s
+    add FN (t = mu): 950 / 1000 tests, 6 failures, 38 s
+    add FN (t = mu): 1000 / 1000 tests, 6 failures, 39 s
+  n=1400 q=2^32 kappa=128 key 1 add      FN (t = mu)      failures 6/1000 (rate 0.006, 95% CI [0.00275, 0.013])  bound 6.482e-03  max|e_Delta| 2^11.6  Dec 20/20  (40 s)
+    add FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 1 add      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.4  Dec 4/4  (8 s)
+    add FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 1 add      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.5  Dec 4/4  (8 s)
+    add FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 1 add      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.4  Dec 4/4  (8 s)
+    mulconst FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    mulconst FN (t = mu): 100 / 1000 tests, 2 failures, 4 s
+    mulconst FN (t = mu): 150 / 1000 tests, 2 failures, 6 s
+    mulconst FN (t = mu): 200 / 1000 tests, 2 failures, 7 s
+    mulconst FN (t = mu): 250 / 1000 tests, 2 failures, 9 s
+    mulconst FN (t = mu): 300 / 1000 tests, 3 failures, 11 s
+    mulconst FN (t = mu): 350 / 1000 tests, 3 failures, 13 s
+    mulconst FN (t = mu): 400 / 1000 tests, 4 failures, 15 s
+    mulconst FN (t = mu): 450 / 1000 tests, 4 failures, 17 s
+    mulconst FN (t = mu): 500 / 1000 tests, 5 failures, 19 s
+    mulconst FN (t = mu): 550 / 1000 tests, 8 failures, 21 s
+    mulconst FN (t = mu): 600 / 1000 tests, 8 failures, 22 s
+    mulconst FN (t = mu): 650 / 1000 tests, 10 failures, 24 s
+    mulconst FN (t = mu): 700 / 1000 tests, 10 failures, 26 s
+    mulconst FN (t = mu): 750 / 1000 tests, 10 failures, 28 s
+    mulconst FN (t = mu): 800 / 1000 tests, 11 failures, 30 s
+    mulconst FN (t = mu): 850 / 1000 tests, 11 failures, 32 s
+    mulconst FN (t = mu): 900 / 1000 tests, 12 failures, 34 s
+    mulconst FN (t = mu): 950 / 1000 tests, 12 failures, 36 s
+    mulconst FN (t = mu): 1000 / 1000 tests, 13 failures, 37 s
+  n=1400 q=2^32 kappa=128 key 1 mulconst FN (t = mu)      failures 13/1000 (rate 0.013, 95% CI [0.00761, 0.0221])  bound 2.060e-02  max|e_Delta| 2^13.2  Dec 20/20  (37 s)
+    mulconst FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = random): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 1 mulconst FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^13.2  Dec 4/4  (8 s)
+    mulconst FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = half): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 1 mulconst FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^13.2  Dec 4/4  (8 s)
+    mulconst FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = one): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 1 mulconst FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^13.3  Dec 4/4  (8 s)
+    mul FN (t = mu): 50 / 1000 tests, 50 failures, 2 s
+    mul FN (t = mu): 100 / 1000 tests, 100 failures, 5 s
+    mul FN (t = mu): 150 / 1000 tests, 150 failures, 7 s
+    mul FN (t = mu): 200 / 1000 tests, 200 failures, 9 s
+    mul FN (t = mu): 250 / 1000 tests, 250 failures, 11 s
+    mul FN (t = mu): 300 / 1000 tests, 300 failures, 14 s
+    mul FN (t = mu): 350 / 1000 tests, 350 failures, 16 s
+    mul FN (t = mu): 400 / 1000 tests, 400 failures, 18 s
+    mul FN (t = mu): 450 / 1000 tests, 450 failures, 20 s
+    mul FN (t = mu): 500 / 1000 tests, 500 failures, 23 s
+    mul FN (t = mu): 550 / 1000 tests, 550 failures, 25 s
+    mul FN (t = mu): 600 / 1000 tests, 600 failures, 27 s
+    mul FN (t = mu): 650 / 1000 tests, 650 failures, 29 s
+    mul FN (t = mu): 700 / 1000 tests, 700 failures, 32 s
+    mul FN (t = mu): 750 / 1000 tests, 750 failures, 34 s
+    mul FN (t = mu): 800 / 1000 tests, 800 failures, 36 s
+    mul FN (t = mu): 850 / 1000 tests, 850 failures, 39 s
+    mul FN (t = mu): 900 / 1000 tests, 900 failures, 41 s
+    mul FN (t = mu): 950 / 1000 tests, 950 failures, 43 s
+    mul FN (t = mu): 1000 / 1000 tests, 1000 failures, 45 s
+  n=1400 q=2^32 kappa=128 key 1 mul      FN (t = mu)      failures 1000/1000 (rate 1, 95% CI [0.996, 1])  bound 1.000e+00  max|e_Delta| 2^22.2  Dec 20/20  (45 s)
+    mul FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = random): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = random): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = random): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 1 mul      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.2  max|e_Delta| 2^22.2  Dec 4/4  (9 s)
+    mul FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = half): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = half): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = half): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 1 mul      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.2  max|e_Delta| 2^22.2  Dec 4/4  (9 s)
+    mul FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = one): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = one): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = one): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 1 mul      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.2  max|e_Delta| 2^22.2  Dec 4/4  (9 s)
+  key 2 of 3: |sum e_i| = 0.32 sqrt(m) sigma
+    fresh FN (t = mu): 50 / 1000 tests, 1 failures, 2 s
+    fresh FN (t = mu): 100 / 1000 tests, 3 failures, 4 s
+    fresh FN (t = mu): 150 / 1000 tests, 4 failures, 5 s
+    fresh FN (t = mu): 200 / 1000 tests, 4 failures, 7 s
+    fresh FN (t = mu): 250 / 1000 tests, 4 failures, 9 s
+    fresh FN (t = mu): 300 / 1000 tests, 5 failures, 11 s
+    fresh FN (t = mu): 350 / 1000 tests, 5 failures, 13 s
+    fresh FN (t = mu): 400 / 1000 tests, 5 failures, 15 s
+    fresh FN (t = mu): 450 / 1000 tests, 5 failures, 16 s
+    fresh FN (t = mu): 500 / 1000 tests, 5 failures, 18 s
+    fresh FN (t = mu): 550 / 1000 tests, 5 failures, 20 s
+    fresh FN (t = mu): 600 / 1000 tests, 5 failures, 22 s
+    fresh FN (t = mu): 650 / 1000 tests, 5 failures, 24 s
+    fresh FN (t = mu): 700 / 1000 tests, 5 failures, 25 s
+    fresh FN (t = mu): 750 / 1000 tests, 5 failures, 27 s
+    fresh FN (t = mu): 800 / 1000 tests, 5 failures, 29 s
+    fresh FN (t = mu): 850 / 1000 tests, 5 failures, 31 s
+    fresh FN (t = mu): 900 / 1000 tests, 5 failures, 33 s
+    fresh FN (t = mu): 950 / 1000 tests, 5 failures, 34 s
+    fresh FN (t = mu): 1000 / 1000 tests, 5 failures, 36 s
+  n=1400 q=2^32 kappa=128 key 2 fresh    FN (t = mu)      failures 5/1000 (rate 0.005, 95% CI [0.00214, 0.0117])  bound 4.966e-03  max|e_Delta| 2^11.2  Dec 20/20  (36 s)
+    fresh FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = random): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = random): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 2 fresh    FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.0  Dec 4/4  (7 s)
+    fresh FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = half): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = half): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 2 fresh    FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.1  Dec 4/4  (7 s)
+    fresh FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = one): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = one): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 2 fresh    FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.2  Dec 4/4  (7 s)
+    add FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    add FN (t = mu): 100 / 1000 tests, 0 failures, 4 s
+    add FN (t = mu): 150 / 1000 tests, 0 failures, 6 s
+    add FN (t = mu): 200 / 1000 tests, 0 failures, 8 s
+    add FN (t = mu): 250 / 1000 tests, 1 failures, 10 s
+    add FN (t = mu): 300 / 1000 tests, 1 failures, 12 s
+    add FN (t = mu): 350 / 1000 tests, 2 failures, 14 s
+    add FN (t = mu): 400 / 1000 tests, 3 failures, 16 s
+    add FN (t = mu): 450 / 1000 tests, 4 failures, 18 s
+    add FN (t = mu): 500 / 1000 tests, 4 failures, 20 s
+    add FN (t = mu): 550 / 1000 tests, 5 failures, 22 s
+    add FN (t = mu): 600 / 1000 tests, 5 failures, 24 s
+    add FN (t = mu): 650 / 1000 tests, 6 failures, 26 s
+    add FN (t = mu): 700 / 1000 tests, 6 failures, 28 s
+    add FN (t = mu): 750 / 1000 tests, 6 failures, 30 s
+    add FN (t = mu): 800 / 1000 tests, 6 failures, 32 s
+    add FN (t = mu): 850 / 1000 tests, 6 failures, 34 s
+    add FN (t = mu): 900 / 1000 tests, 6 failures, 35 s
+    add FN (t = mu): 950 / 1000 tests, 6 failures, 37 s
+    add FN (t = mu): 1000 / 1000 tests, 7 failures, 39 s
+  n=1400 q=2^32 kappa=128 key 2 add      FN (t = mu)      failures 7/1000 (rate 0.007, 95% CI [0.00339, 0.0144])  bound 6.187e-03  max|e_Delta| 2^11.5  Dec 20/20  (39 s)
+    add FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 2 add      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.5  Dec 4/4  (8 s)
+    add FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 2 add      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.5  Dec 4/4  (8 s)
+    add FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 2 add      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.4  Dec 4/4  (8 s)
+    mulconst FN (t = mu): 50 / 1000 tests, 2 failures, 2 s
+    mulconst FN (t = mu): 100 / 1000 tests, 2 failures, 4 s
+    mulconst FN (t = mu): 150 / 1000 tests, 4 failures, 6 s
+    mulconst FN (t = mu): 200 / 1000 tests, 4 failures, 7 s
+    mulconst FN (t = mu): 250 / 1000 tests, 5 failures, 9 s
+    mulconst FN (t = mu): 300 / 1000 tests, 5 failures, 11 s
+    mulconst FN (t = mu): 350 / 1000 tests, 6 failures, 13 s
+    mulconst FN (t = mu): 400 / 1000 tests, 6 failures, 15 s
+    mulconst FN (t = mu): 450 / 1000 tests, 6 failures, 17 s
+    mulconst FN (t = mu): 500 / 1000 tests, 7 failures, 19 s
+    mulconst FN (t = mu): 550 / 1000 tests, 7 failures, 21 s
+    mulconst FN (t = mu): 600 / 1000 tests, 8 failures, 22 s
+    mulconst FN (t = mu): 650 / 1000 tests, 9 failures, 24 s
+    mulconst FN (t = mu): 700 / 1000 tests, 9 failures, 26 s
+    mulconst FN (t = mu): 750 / 1000 tests, 9 failures, 28 s
+    mulconst FN (t = mu): 800 / 1000 tests, 9 failures, 30 s
+    mulconst FN (t = mu): 850 / 1000 tests, 9 failures, 32 s
+    mulconst FN (t = mu): 900 / 1000 tests, 9 failures, 34 s
+    mulconst FN (t = mu): 950 / 1000 tests, 9 failures, 36 s
+    mulconst FN (t = mu): 1000 / 1000 tests, 9 failures, 37 s
+  n=1400 q=2^32 kappa=128 key 2 mulconst FN (t = mu)      failures 9/1000 (rate 0.009, 95% CI [0.00474, 0.017])  bound 1.368e-02  max|e_Delta| 2^12.9  Dec 20/20  (37 s)
+    mulconst FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = random): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 2 mulconst FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^13.0  Dec 4/4  (8 s)
+    mulconst FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = half): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 2 mulconst FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^12.9  Dec 4/4  (8 s)
+    mulconst FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = one): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 2 mulconst FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^12.9  Dec 4/4  (8 s)
+    mul FN (t = mu): 50 / 1000 tests, 50 failures, 2 s
+    mul FN (t = mu): 100 / 1000 tests, 100 failures, 5 s
+    mul FN (t = mu): 150 / 1000 tests, 150 failures, 7 s
+    mul FN (t = mu): 200 / 1000 tests, 200 failures, 9 s
+    mul FN (t = mu): 250 / 1000 tests, 250 failures, 11 s
+    mul FN (t = mu): 300 / 1000 tests, 300 failures, 14 s
+    mul FN (t = mu): 350 / 1000 tests, 350 failures, 16 s
+    mul FN (t = mu): 400 / 1000 tests, 400 failures, 18 s
+    mul FN (t = mu): 450 / 1000 tests, 450 failures, 20 s
+    mul FN (t = mu): 500 / 1000 tests, 500 failures, 23 s
+    mul FN (t = mu): 550 / 1000 tests, 550 failures, 25 s
+    mul FN (t = mu): 600 / 1000 tests, 600 failures, 27 s
+    mul FN (t = mu): 650 / 1000 tests, 650 failures, 30 s
+    mul FN (t = mu): 700 / 1000 tests, 700 failures, 32 s
+    mul FN (t = mu): 750 / 1000 tests, 750 failures, 34 s
+    mul FN (t = mu): 800 / 1000 tests, 800 failures, 36 s
+    mul FN (t = mu): 850 / 1000 tests, 850 failures, 39 s
+    mul FN (t = mu): 900 / 1000 tests, 900 failures, 41 s
+    mul FN (t = mu): 950 / 1000 tests, 950 failures, 43 s
+    mul FN (t = mu): 1000 / 1000 tests, 1000 failures, 45 s
+  n=1400 q=2^32 kappa=128 key 2 mul      FN (t = mu)      failures 1000/1000 (rate 1, 95% CI [0.996, 1])  bound 1.000e+00  max|e_Delta| 2^21.3  Dec 20/20  (45 s)
+    mul FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = random): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = random): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = random): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 2 mul      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.5  max|e_Delta| 2^21.3  Dec 4/4  (9 s)
+    mul FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = half): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = half): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = half): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 2 mul      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.5  max|e_Delta| 2^21.3  Dec 4/4  (9 s)
+    mul FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = one): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = one): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = one): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 2 mul      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.5  max|e_Delta| 2^21.4  Dec 4/4  (9 s)
+  key 3 of 3: |sum e_i| = 0.05 sqrt(m) sigma
+    fresh FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    fresh FN (t = mu): 100 / 1000 tests, 0 failures, 4 s
+    fresh FN (t = mu): 150 / 1000 tests, 1 failures, 5 s
+    fresh FN (t = mu): 200 / 1000 tests, 2 failures, 7 s
+    fresh FN (t = mu): 250 / 1000 tests, 2 failures, 9 s
+    fresh FN (t = mu): 300 / 1000 tests, 2 failures, 11 s
+    fresh FN (t = mu): 350 / 1000 tests, 2 failures, 13 s
+    fresh FN (t = mu): 400 / 1000 tests, 2 failures, 15 s
+    fresh FN (t = mu): 450 / 1000 tests, 2 failures, 16 s
+    fresh FN (t = mu): 500 / 1000 tests, 3 failures, 18 s
+    fresh FN (t = mu): 550 / 1000 tests, 3 failures, 20 s
+    fresh FN (t = mu): 600 / 1000 tests, 3 failures, 22 s
+    fresh FN (t = mu): 650 / 1000 tests, 3 failures, 24 s
+    fresh FN (t = mu): 700 / 1000 tests, 4 failures, 25 s
+    fresh FN (t = mu): 750 / 1000 tests, 4 failures, 27 s
+    fresh FN (t = mu): 800 / 1000 tests, 4 failures, 29 s
+    fresh FN (t = mu): 850 / 1000 tests, 4 failures, 31 s
+    fresh FN (t = mu): 900 / 1000 tests, 4 failures, 33 s
+    fresh FN (t = mu): 950 / 1000 tests, 4 failures, 34 s
+    fresh FN (t = mu): 1000 / 1000 tests, 4 failures, 36 s
+  n=1400 q=2^32 kappa=128 key 3 fresh    FN (t = mu)      failures 4/1000 (rate 0.004, 95% CI [0.00156, 0.0102])  bound 4.985e-03  max|e_Delta| 2^11.2  Dec 20/20  (36 s)
+    fresh FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = random): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = random): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 3 fresh    FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.2  Dec 4/4  (7 s)
+    fresh FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = half): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = half): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 3 fresh    FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.4  Dec 4/4  (7 s)
+    fresh FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = one): 150 / 200 tests, 0 failures, 5 s
+    fresh FP (delta = one): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 3 fresh    FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.1  Dec 4/4  (7 s)
+    add FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    add FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    add FN (t = mu): 150 / 1000 tests, 1 failures, 6 s
+    add FN (t = mu): 200 / 1000 tests, 1 failures, 8 s
+    add FN (t = mu): 250 / 1000 tests, 2 failures, 10 s
+    add FN (t = mu): 300 / 1000 tests, 2 failures, 12 s
+    add FN (t = mu): 350 / 1000 tests, 2 failures, 14 s
+    add FN (t = mu): 400 / 1000 tests, 3 failures, 16 s
+    add FN (t = mu): 450 / 1000 tests, 4 failures, 18 s
+    add FN (t = mu): 500 / 1000 tests, 6 failures, 20 s
+    add FN (t = mu): 550 / 1000 tests, 6 failures, 22 s
+    add FN (t = mu): 600 / 1000 tests, 6 failures, 24 s
+    add FN (t = mu): 650 / 1000 tests, 7 failures, 26 s
+    add FN (t = mu): 700 / 1000 tests, 7 failures, 28 s
+    add FN (t = mu): 750 / 1000 tests, 7 failures, 30 s
+    add FN (t = mu): 800 / 1000 tests, 7 failures, 32 s
+    add FN (t = mu): 850 / 1000 tests, 8 failures, 34 s
+    add FN (t = mu): 900 / 1000 tests, 8 failures, 36 s
+    add FN (t = mu): 950 / 1000 tests, 8 failures, 37 s
+    add FN (t = mu): 1000 / 1000 tests, 8 failures, 39 s
+  n=1400 q=2^32 kappa=128 key 3 add      FN (t = mu)      failures 8/1000 (rate 0.008, 95% CI [0.00406, 0.0157])  bound 6.110e-03  max|e_Delta| 2^11.6  Dec 20/20  (40 s)
+    add FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 3 add      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.4  Dec 4/4  (8 s)
+    add FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 3 add      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.3  Dec 4/4  (8 s)
+    add FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    add FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 3 add      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^11.4  Dec 4/4  (8 s)
+    mulconst FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    mulconst FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    mulconst FN (t = mu): 150 / 1000 tests, 1 failures, 6 s
+    mulconst FN (t = mu): 200 / 1000 tests, 3 failures, 7 s
+    mulconst FN (t = mu): 250 / 1000 tests, 4 failures, 9 s
+    mulconst FN (t = mu): 300 / 1000 tests, 4 failures, 11 s
+    mulconst FN (t = mu): 350 / 1000 tests, 4 failures, 13 s
+    mulconst FN (t = mu): 400 / 1000 tests, 4 failures, 15 s
+    mulconst FN (t = mu): 450 / 1000 tests, 4 failures, 17 s
+    mulconst FN (t = mu): 500 / 1000 tests, 4 failures, 19 s
+    mulconst FN (t = mu): 550 / 1000 tests, 4 failures, 21 s
+    mulconst FN (t = mu): 600 / 1000 tests, 5 failures, 22 s
+    mulconst FN (t = mu): 650 / 1000 tests, 5 failures, 24 s
+    mulconst FN (t = mu): 700 / 1000 tests, 5 failures, 26 s
+    mulconst FN (t = mu): 750 / 1000 tests, 5 failures, 28 s
+    mulconst FN (t = mu): 800 / 1000 tests, 6 failures, 30 s
+    mulconst FN (t = mu): 850 / 1000 tests, 6 failures, 32 s
+    mulconst FN (t = mu): 900 / 1000 tests, 6 failures, 34 s
+    mulconst FN (t = mu): 950 / 1000 tests, 7 failures, 36 s
+    mulconst FN (t = mu): 1000 / 1000 tests, 10 failures, 37 s
+  n=1400 q=2^32 kappa=128 key 3 mulconst FN (t = mu)      failures 10/1000 (rate 0.01, 95% CI [0.00544, 0.0183])  bound 1.097e-02  max|e_Delta| 2^12.7  Dec 20/20  (37 s)
+    mulconst FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 3 mulconst FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^12.5  Dec 4/4  (8 s)
+    mulconst FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=128 key 3 mulconst FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^12.6  Dec 4/4  (8 s)
+    mulconst FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = one): 200 / 200 tests, 0 failures, 7 s
+  n=1400 q=2^32 kappa=128 key 3 mulconst FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.9  max|e_Delta| 2^12.5  Dec 4/4  (8 s)
+    mul FN (t = mu): 50 / 1000 tests, 50 failures, 2 s
+    mul FN (t = mu): 100 / 1000 tests, 96 failures, 5 s
+    mul FN (t = mu): 150 / 1000 tests, 143 failures, 7 s
+    mul FN (t = mu): 200 / 1000 tests, 189 failures, 9 s
+    mul FN (t = mu): 250 / 1000 tests, 235 failures, 11 s
+    mul FN (t = mu): 300 / 1000 tests, 283 failures, 14 s
+    mul FN (t = mu): 350 / 1000 tests, 331 failures, 16 s
+    mul FN (t = mu): 400 / 1000 tests, 379 failures, 18 s
+    mul FN (t = mu): 450 / 1000 tests, 429 failures, 20 s
+    mul FN (t = mu): 500 / 1000 tests, 475 failures, 23 s
+    mul FN (t = mu): 550 / 1000 tests, 523 failures, 25 s
+    mul FN (t = mu): 600 / 1000 tests, 571 failures, 27 s
+    mul FN (t = mu): 650 / 1000 tests, 621 failures, 29 s
+    mul FN (t = mu): 700 / 1000 tests, 669 failures, 32 s
+    mul FN (t = mu): 750 / 1000 tests, 718 failures, 34 s
+    mul FN (t = mu): 800 / 1000 tests, 768 failures, 36 s
+    mul FN (t = mu): 850 / 1000 tests, 817 failures, 39 s
+    mul FN (t = mu): 900 / 1000 tests, 867 failures, 41 s
+    mul FN (t = mu): 950 / 1000 tests, 916 failures, 43 s
+    mul FN (t = mu): 1000 / 1000 tests, 966 failures, 45 s
+  n=1400 q=2^32 kappa=128 key 3 mul      FN (t = mu)      failures 966/1000 (rate 0.966, 95% CI [0.953, 0.976])  bound 1.000e+00  max|e_Delta| 2^19.2  Dec 20/20  (45 s)
+    mul FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = random): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = random): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = random): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 3 mul      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.8  max|e_Delta| 2^19.2  Dec 4/4  (9 s)
+    mul FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = half): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = half): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = half): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 3 mul      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.8  max|e_Delta| 2^19.2  Dec 4/4  (9 s)
+    mul FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mul FP (delta = one): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = one): 150 / 200 tests, 0 failures, 7 s
+    mul FP (delta = one): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=128 key 3 mul      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-74.8  max|e_Delta| 2^19.0  Dec 4/4  (9 s)
+  pooled over 3 keys (n = 1400, q = 2^32, kappa = 128), 12.7 min:
+    fresh    FN (t = mu)      12/3000 (95% CI [0.00229, 0.00698])
+    fresh    FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    fresh    FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    fresh    FP (delta = one) 0/600 (95% CI [0, 0.00636])
+    add      FN (t = mu)      21/3000 (95% CI [0.00458, 0.0107])
+    add      FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    add      FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    add      FP (delta = one) 0/600 (95% CI [0, 0.00636])
+    mulconst FN (t = mu)      32/3000 (95% CI [0.00757, 0.015])
+    mulconst FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    mulconst FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    mulconst FP (delta = one) 0/600 (95% CI [0, 0.00636])
+    mul      FN (t = mu)      2966/3000 (95% CI [0.984, 0.992])
+    mul      FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    mul      FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    mul      FP (delta = one) 0/600 (95% CI [0, 0.00636])
+
+=== errors: n = 1400, q = 2^32, N = 44832, m = 45120, kappa = 256, 3 keys ===
+  GPU memory: about 3.2 GB needed at the peak, 50.6 GB free of 50.9 GB
+  key 1 of 3: |sum e_i| = 0.01 sqrt(m) sigma
+    fresh FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    fresh FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    fresh FN (t = mu): 150 / 1000 tests, 1 failures, 6 s
+    fresh FN (t = mu): 200 / 1000 tests, 2 failures, 8 s
+    fresh FN (t = mu): 250 / 1000 tests, 2 failures, 10 s
+    fresh FN (t = mu): 300 / 1000 tests, 2 failures, 12 s
+    fresh FN (t = mu): 350 / 1000 tests, 2 failures, 14 s
+    fresh FN (t = mu): 400 / 1000 tests, 4 failures, 16 s
+    fresh FN (t = mu): 450 / 1000 tests, 5 failures, 18 s
+    fresh FN (t = mu): 500 / 1000 tests, 7 failures, 21 s
+    fresh FN (t = mu): 550 / 1000 tests, 7 failures, 23 s
+    fresh FN (t = mu): 600 / 1000 tests, 7 failures, 25 s
+    fresh FN (t = mu): 650 / 1000 tests, 8 failures, 27 s
+    fresh FN (t = mu): 700 / 1000 tests, 8 failures, 29 s
+    fresh FN (t = mu): 750 / 1000 tests, 8 failures, 31 s
+    fresh FN (t = mu): 800 / 1000 tests, 8 failures, 33 s
+    fresh FN (t = mu): 850 / 1000 tests, 8 failures, 35 s
+    fresh FN (t = mu): 900 / 1000 tests, 9 failures, 37 s
+    fresh FN (t = mu): 950 / 1000 tests, 10 failures, 39 s
+    fresh FN (t = mu): 1000 / 1000 tests, 11 failures, 41 s
+  n=1400 q=2^32 kappa=256 key 1 fresh    FN (t = mu)      failures 11/1000 (rate 0.011, 95% CI [0.00615, 0.0196])  bound 1.000e-02  max|e_Delta| 2^11.5  Dec 20/20  (41 s)
+    fresh FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 1 fresh    FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.2  Dec 4/4  (8 s)
+    fresh FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 1 fresh    FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.0  Dec 4/4  (8 s)
+    fresh FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 1 fresh    FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.1  Dec 4/4  (8 s)
+    add FN (t = mu): 50 / 1000 tests, 2 failures, 2 s
+    add FN (t = mu): 100 / 1000 tests, 2 failures, 4 s
+    add FN (t = mu): 150 / 1000 tests, 2 failures, 7 s
+    add FN (t = mu): 200 / 1000 tests, 2 failures, 9 s
+    add FN (t = mu): 250 / 1000 tests, 2 failures, 11 s
+    add FN (t = mu): 300 / 1000 tests, 2 failures, 13 s
+    add FN (t = mu): 350 / 1000 tests, 2 failures, 15 s
+    add FN (t = mu): 400 / 1000 tests, 3 failures, 18 s
+    add FN (t = mu): 450 / 1000 tests, 3 failures, 20 s
+    add FN (t = mu): 500 / 1000 tests, 3 failures, 22 s
+    add FN (t = mu): 550 / 1000 tests, 3 failures, 24 s
+    add FN (t = mu): 600 / 1000 tests, 3 failures, 27 s
+    add FN (t = mu): 650 / 1000 tests, 5 failures, 29 s
+    add FN (t = mu): 700 / 1000 tests, 5 failures, 31 s
+    add FN (t = mu): 750 / 1000 tests, 5 failures, 33 s
+    add FN (t = mu): 800 / 1000 tests, 5 failures, 35 s
+    add FN (t = mu): 850 / 1000 tests, 6 failures, 38 s
+    add FN (t = mu): 900 / 1000 tests, 8 failures, 40 s
+    add FN (t = mu): 950 / 1000 tests, 8 failures, 42 s
+    add FN (t = mu): 1000 / 1000 tests, 8 failures, 44 s
+  n=1400 q=2^32 kappa=256 key 1 add      FN (t = mu)      failures 8/1000 (rate 0.008, 95% CI [0.00406, 0.0157])  bound 1.224e-02  max|e_Delta| 2^11.6  Dec 20/20  (44 s)
+    add FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = random): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = random): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 1 add      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.4  Dec 4/4  (9 s)
+    add FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = half): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = half): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 1 add      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.5  Dec 4/4  (9 s)
+    add FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = one): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = one): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 1 add      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.5  Dec 4/4  (9 s)
+    mulconst FN (t = mu): 50 / 1000 tests, 1 failures, 2 s
+    mulconst FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    mulconst FN (t = mu): 150 / 1000 tests, 3 failures, 6 s
+    mulconst FN (t = mu): 200 / 1000 tests, 3 failures, 8 s
+    mulconst FN (t = mu): 250 / 1000 tests, 3 failures, 11 s
+    mulconst FN (t = mu): 300 / 1000 tests, 4 failures, 13 s
+    mulconst FN (t = mu): 350 / 1000 tests, 6 failures, 15 s
+    mulconst FN (t = mu): 400 / 1000 tests, 8 failures, 17 s
+    mulconst FN (t = mu): 450 / 1000 tests, 8 failures, 19 s
+    mulconst FN (t = mu): 500 / 1000 tests, 8 failures, 21 s
+    mulconst FN (t = mu): 550 / 1000 tests, 9 failures, 23 s
+    mulconst FN (t = mu): 600 / 1000 tests, 9 failures, 25 s
+    mulconst FN (t = mu): 650 / 1000 tests, 10 failures, 27 s
+    mulconst FN (t = mu): 700 / 1000 tests, 11 failures, 30 s
+    mulconst FN (t = mu): 750 / 1000 tests, 12 failures, 32 s
+    mulconst FN (t = mu): 800 / 1000 tests, 13 failures, 34 s
+    mulconst FN (t = mu): 850 / 1000 tests, 14 failures, 36 s
+    mulconst FN (t = mu): 900 / 1000 tests, 15 failures, 38 s
+    mulconst FN (t = mu): 950 / 1000 tests, 15 failures, 40 s
+    mulconst FN (t = mu): 1000 / 1000 tests, 17 failures, 42 s
+  n=1400 q=2^32 kappa=256 key 1 mulconst FN (t = mu)      failures 17/1000 (rate 0.017, 95% CI [0.0106, 0.0271])  bound 2.219e-02  max|e_Delta| 2^12.7  Dec 20/20  (42 s)
+    mulconst FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 1 mulconst FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^12.6  Dec 4/4  (8 s)
+    mulconst FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 1 mulconst FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^12.5  Dec 4/4  (8 s)
+    mulconst FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 1 mulconst FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^12.7  Dec 4/4  (8 s)
+    mul FN (t = mu): 50 / 1000 tests, 27 failures, 3 s
+    mul FN (t = mu): 100 / 1000 tests, 45 failures, 5 s
+    mul FN (t = mu): 150 / 1000 tests, 91 failures, 8 s
+    mul FN (t = mu): 200 / 1000 tests, 126 failures, 10 s
+    mul FN (t = mu): 250 / 1000 tests, 154 failures, 13 s
+    mul FN (t = mu): 300 / 1000 tests, 200 failures, 15 s
+    mul FN (t = mu): 350 / 1000 tests, 244 failures, 18 s
+    mul FN (t = mu): 400 / 1000 tests, 272 failures, 20 s
+    mul FN (t = mu): 450 / 1000 tests, 310 failures, 23 s
+    mul FN (t = mu): 500 / 1000 tests, 358 failures, 25 s
+    mul FN (t = mu): 550 / 1000 tests, 396 failures, 28 s
+    mul FN (t = mu): 600 / 1000 tests, 429 failures, 30 s
+    mul FN (t = mu): 650 / 1000 tests, 465 failures, 33 s
+    mul FN (t = mu): 700 / 1000 tests, 488 failures, 35 s
+    mul FN (t = mu): 750 / 1000 tests, 526 failures, 38 s
+    mul FN (t = mu): 800 / 1000 tests, 572 failures, 40 s
+    mul FN (t = mu): 850 / 1000 tests, 591 failures, 43 s
+    mul FN (t = mu): 900 / 1000 tests, 627 failures, 45 s
+    mul FN (t = mu): 950 / 1000 tests, 672 failures, 48 s
+    mul FN (t = mu): 1000 / 1000 tests, 700 failures, 50 s
+  n=1400 q=2^32 kappa=256 key 1 mul      FN (t = mu)      failures 700/1000 (rate 0.7, 95% CI [0.671, 0.728])  bound 9.674e-01  max|e_Delta| 2^18.1  Dec 20/20  (50 s)
+    mul FP (delta = random): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = random): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = random): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = random): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 1 mul      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^18.2  Dec 4/4  (10 s)
+    mul FP (delta = half): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = half): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = half): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = half): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 1 mul      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^17.9  Dec 4/4  (10 s)
+    mul FP (delta = one): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = one): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = one): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = one): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 1 mul      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^18.2  Dec 4/4  (10 s)
+  key 2 of 3: |sum e_i| = 0.60 sqrt(m) sigma
+    fresh FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    fresh FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    fresh FN (t = mu): 150 / 1000 tests, 2 failures, 6 s
+    fresh FN (t = mu): 200 / 1000 tests, 3 failures, 8 s
+    fresh FN (t = mu): 250 / 1000 tests, 3 failures, 10 s
+    fresh FN (t = mu): 300 / 1000 tests, 3 failures, 12 s
+    fresh FN (t = mu): 350 / 1000 tests, 3 failures, 14 s
+    fresh FN (t = mu): 400 / 1000 tests, 3 failures, 16 s
+    fresh FN (t = mu): 450 / 1000 tests, 3 failures, 18 s
+    fresh FN (t = mu): 500 / 1000 tests, 3 failures, 21 s
+    fresh FN (t = mu): 550 / 1000 tests, 3 failures, 23 s
+    fresh FN (t = mu): 600 / 1000 tests, 3 failures, 25 s
+    fresh FN (t = mu): 650 / 1000 tests, 3 failures, 27 s
+    fresh FN (t = mu): 700 / 1000 tests, 3 failures, 29 s
+    fresh FN (t = mu): 750 / 1000 tests, 3 failures, 31 s
+    fresh FN (t = mu): 800 / 1000 tests, 4 failures, 33 s
+    fresh FN (t = mu): 850 / 1000 tests, 5 failures, 35 s
+    fresh FN (t = mu): 900 / 1000 tests, 6 failures, 37 s
+    fresh FN (t = mu): 950 / 1000 tests, 6 failures, 39 s
+    fresh FN (t = mu): 1000 / 1000 tests, 6 failures, 41 s
+  n=1400 q=2^32 kappa=256 key 2 fresh    FN (t = mu)      failures 6/1000 (rate 0.006, 95% CI [0.00275, 0.013])  bound 9.910e-03  max|e_Delta| 2^11.1  Dec 20/20  (41 s)
+    fresh FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 2 fresh    FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.1  Dec 4/4  (8 s)
+    fresh FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 2 fresh    FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.2  Dec 4/4  (8 s)
+    fresh FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 2 fresh    FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.2  Dec 4/4  (8 s)
+    add FN (t = mu): 50 / 1000 tests, 2 failures, 2 s
+    add FN (t = mu): 100 / 1000 tests, 2 failures, 4 s
+    add FN (t = mu): 150 / 1000 tests, 2 failures, 7 s
+    add FN (t = mu): 200 / 1000 tests, 2 failures, 9 s
+    add FN (t = mu): 250 / 1000 tests, 2 failures, 11 s
+    add FN (t = mu): 300 / 1000 tests, 2 failures, 13 s
+    add FN (t = mu): 350 / 1000 tests, 3 failures, 15 s
+    add FN (t = mu): 400 / 1000 tests, 3 failures, 18 s
+    add FN (t = mu): 450 / 1000 tests, 3 failures, 20 s
+    add FN (t = mu): 500 / 1000 tests, 3 failures, 22 s
+    add FN (t = mu): 550 / 1000 tests, 3 failures, 24 s
+    add FN (t = mu): 600 / 1000 tests, 4 failures, 26 s
+    add FN (t = mu): 650 / 1000 tests, 5 failures, 29 s
+    add FN (t = mu): 700 / 1000 tests, 5 failures, 31 s
+    add FN (t = mu): 750 / 1000 tests, 6 failures, 33 s
+    add FN (t = mu): 800 / 1000 tests, 7 failures, 35 s
+    add FN (t = mu): 850 / 1000 tests, 8 failures, 38 s
+    add FN (t = mu): 900 / 1000 tests, 8 failures, 40 s
+    add FN (t = mu): 950 / 1000 tests, 9 failures, 42 s
+    add FN (t = mu): 1000 / 1000 tests, 9 failures, 44 s
+  n=1400 q=2^32 kappa=256 key 2 add      FN (t = mu)      failures 9/1000 (rate 0.009, 95% CI [0.00474, 0.017])  bound 1.286e-02  max|e_Delta| 2^11.6  Dec 20/20  (44 s)
+    add FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = random): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = random): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 2 add      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.5  Dec 4/4  (9 s)
+    add FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = half): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = half): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 2 add      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.7  Dec 4/4  (9 s)
+    add FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = one): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = one): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 2 add      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.6  Dec 4/4  (9 s)
+    mulconst FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    mulconst FN (t = mu): 100 / 1000 tests, 1 failures, 4 s
+    mulconst FN (t = mu): 150 / 1000 tests, 3 failures, 6 s
+    mulconst FN (t = mu): 200 / 1000 tests, 3 failures, 8 s
+    mulconst FN (t = mu): 250 / 1000 tests, 3 failures, 11 s
+    mulconst FN (t = mu): 300 / 1000 tests, 5 failures, 13 s
+    mulconst FN (t = mu): 350 / 1000 tests, 8 failures, 15 s
+    mulconst FN (t = mu): 400 / 1000 tests, 10 failures, 17 s
+    mulconst FN (t = mu): 450 / 1000 tests, 10 failures, 19 s
+    mulconst FN (t = mu): 500 / 1000 tests, 11 failures, 21 s
+    mulconst FN (t = mu): 550 / 1000 tests, 11 failures, 23 s
+    mulconst FN (t = mu): 600 / 1000 tests, 13 failures, 25 s
+    mulconst FN (t = mu): 650 / 1000 tests, 14 failures, 27 s
+    mulconst FN (t = mu): 700 / 1000 tests, 17 failures, 29 s
+    mulconst FN (t = mu): 750 / 1000 tests, 19 failures, 32 s
+    mulconst FN (t = mu): 800 / 1000 tests, 23 failures, 34 s
+    mulconst FN (t = mu): 850 / 1000 tests, 25 failures, 36 s
+    mulconst FN (t = mu): 900 / 1000 tests, 28 failures, 38 s
+    mulconst FN (t = mu): 950 / 1000 tests, 28 failures, 40 s
+    mulconst FN (t = mu): 1000 / 1000 tests, 29 failures, 42 s
+  n=1400 q=2^32 kappa=256 key 2 mulconst FN (t = mu)      failures 29/1000 (rate 0.029, 95% CI [0.0203, 0.0413])  bound 4.056e-02  max|e_Delta| 2^13.3  Dec 20/20  (42 s)
+    mulconst FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 2 mulconst FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^13.2  Dec 4/4  (8 s)
+    mulconst FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 2 mulconst FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^13.1  Dec 4/4  (8 s)
+    mulconst FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 2 mulconst FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^13.1  Dec 4/4  (8 s)
+    mul FN (t = mu): 50 / 1000 tests, 50 failures, 3 s
+    mul FN (t = mu): 100 / 1000 tests, 100 failures, 5 s
+    mul FN (t = mu): 150 / 1000 tests, 150 failures, 8 s
+    mul FN (t = mu): 200 / 1000 tests, 200 failures, 10 s
+    mul FN (t = mu): 250 / 1000 tests, 250 failures, 13 s
+    mul FN (t = mu): 300 / 1000 tests, 300 failures, 15 s
+    mul FN (t = mu): 350 / 1000 tests, 350 failures, 18 s
+    mul FN (t = mu): 400 / 1000 tests, 400 failures, 20 s
+    mul FN (t = mu): 450 / 1000 tests, 450 failures, 23 s
+    mul FN (t = mu): 500 / 1000 tests, 500 failures, 25 s
+    mul FN (t = mu): 550 / 1000 tests, 550 failures, 28 s
+    mul FN (t = mu): 600 / 1000 tests, 600 failures, 30 s
+    mul FN (t = mu): 650 / 1000 tests, 650 failures, 33 s
+    mul FN (t = mu): 700 / 1000 tests, 700 failures, 35 s
+    mul FN (t = mu): 750 / 1000 tests, 750 failures, 38 s
+    mul FN (t = mu): 800 / 1000 tests, 800 failures, 40 s
+    mul FN (t = mu): 850 / 1000 tests, 850 failures, 43 s
+    mul FN (t = mu): 900 / 1000 tests, 900 failures, 45 s
+    mul FN (t = mu): 950 / 1000 tests, 950 failures, 48 s
+    mul FN (t = mu): 1000 / 1000 tests, 1000 failures, 50 s
+  n=1400 q=2^32 kappa=256 key 2 mul      FN (t = mu)      failures 1000/1000 (rate 1, 95% CI [0.996, 1])  bound 1.000e+00  max|e_Delta| 2^22.2  Dec 20/20  (50 s)
+    mul FP (delta = random): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = random): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = random): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = random): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 2 mul      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^22.2  Dec 4/4  (10 s)
+    mul FP (delta = half): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = half): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = half): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = half): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 2 mul      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^22.2  Dec 4/4  (10 s)
+    mul FP (delta = one): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = one): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = one): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = one): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 2 mul      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^22.2  Dec 4/4  (10 s)
+  key 3 of 3: |sum e_i| = 1.54 sqrt(m) sigma
+    fresh FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    fresh FN (t = mu): 100 / 1000 tests, 0 failures, 4 s
+    fresh FN (t = mu): 150 / 1000 tests, 1 failures, 6 s
+    fresh FN (t = mu): 200 / 1000 tests, 3 failures, 8 s
+    fresh FN (t = mu): 250 / 1000 tests, 3 failures, 10 s
+    fresh FN (t = mu): 300 / 1000 tests, 3 failures, 12 s
+    fresh FN (t = mu): 350 / 1000 tests, 3 failures, 14 s
+    fresh FN (t = mu): 400 / 1000 tests, 3 failures, 16 s
+    fresh FN (t = mu): 450 / 1000 tests, 4 failures, 18 s
+    fresh FN (t = mu): 500 / 1000 tests, 4 failures, 21 s
+    fresh FN (t = mu): 550 / 1000 tests, 4 failures, 23 s
+    fresh FN (t = mu): 600 / 1000 tests, 5 failures, 25 s
+    fresh FN (t = mu): 650 / 1000 tests, 6 failures, 27 s
+    fresh FN (t = mu): 700 / 1000 tests, 6 failures, 29 s
+    fresh FN (t = mu): 750 / 1000 tests, 6 failures, 31 s
+    fresh FN (t = mu): 800 / 1000 tests, 6 failures, 33 s
+    fresh FN (t = mu): 850 / 1000 tests, 7 failures, 35 s
+    fresh FN (t = mu): 900 / 1000 tests, 8 failures, 37 s
+    fresh FN (t = mu): 950 / 1000 tests, 9 failures, 39 s
+    fresh FN (t = mu): 1000 / 1000 tests, 11 failures, 41 s
+  n=1400 q=2^32 kappa=256 key 3 fresh    FN (t = mu)      failures 11/1000 (rate 0.011, 95% CI [0.00615, 0.0196])  bound 9.934e-03  max|e_Delta| 2^11.3  Dec 20/20  (41 s)
+    fresh FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 3 fresh    FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.2  Dec 4/4  (8 s)
+    fresh FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 3 fresh    FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.2  Dec 4/4  (8 s)
+    fresh FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    fresh FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    fresh FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    fresh FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 3 fresh    FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.0  Dec 4/4  (8 s)
+    add FN (t = mu): 50 / 1000 tests, 0 failures, 2 s
+    add FN (t = mu): 100 / 1000 tests, 0 failures, 4 s
+    add FN (t = mu): 150 / 1000 tests, 2 failures, 7 s
+    add FN (t = mu): 200 / 1000 tests, 3 failures, 9 s
+    add FN (t = mu): 250 / 1000 tests, 4 failures, 11 s
+    add FN (t = mu): 300 / 1000 tests, 5 failures, 13 s
+    add FN (t = mu): 350 / 1000 tests, 6 failures, 15 s
+    add FN (t = mu): 400 / 1000 tests, 8 failures, 18 s
+    add FN (t = mu): 450 / 1000 tests, 8 failures, 20 s
+    add FN (t = mu): 500 / 1000 tests, 9 failures, 22 s
+    add FN (t = mu): 550 / 1000 tests, 10 failures, 24 s
+    add FN (t = mu): 600 / 1000 tests, 10 failures, 27 s
+    add FN (t = mu): 650 / 1000 tests, 11 failures, 29 s
+    add FN (t = mu): 700 / 1000 tests, 12 failures, 31 s
+    add FN (t = mu): 750 / 1000 tests, 13 failures, 33 s
+    add FN (t = mu): 800 / 1000 tests, 14 failures, 35 s
+    add FN (t = mu): 850 / 1000 tests, 17 failures, 38 s
+    add FN (t = mu): 900 / 1000 tests, 17 failures, 40 s
+    add FN (t = mu): 950 / 1000 tests, 17 failures, 42 s
+    add FN (t = mu): 1000 / 1000 tests, 17 failures, 44 s
+  n=1400 q=2^32 kappa=256 key 3 add      FN (t = mu)      failures 17/1000 (rate 0.017, 95% CI [0.0106, 0.0271])  bound 1.624e-02  max|e_Delta| 2^11.9  Dec 20/20  (44 s)
+    add FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = random): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = random): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 3 add      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.6  Dec 4/4  (9 s)
+    add FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = half): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = half): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 3 add      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.6  Dec 4/4  (9 s)
+    add FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    add FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    add FP (delta = one): 150 / 200 tests, 0 failures, 7 s
+    add FP (delta = one): 200 / 200 tests, 0 failures, 9 s
+  n=1400 q=2^32 kappa=256 key 3 add      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^11.6  Dec 4/4  (9 s)
+    mulconst FN (t = mu): 50 / 1000 tests, 4 failures, 2 s
+    mulconst FN (t = mu): 100 / 1000 tests, 5 failures, 4 s
+    mulconst FN (t = mu): 150 / 1000 tests, 7 failures, 6 s
+    mulconst FN (t = mu): 200 / 1000 tests, 11 failures, 8 s
+    mulconst FN (t = mu): 250 / 1000 tests, 17 failures, 11 s
+    mulconst FN (t = mu): 300 / 1000 tests, 19 failures, 13 s
+    mulconst FN (t = mu): 350 / 1000 tests, 24 failures, 15 s
+    mulconst FN (t = mu): 400 / 1000 tests, 33 failures, 17 s
+    mulconst FN (t = mu): 450 / 1000 tests, 35 failures, 19 s
+    mulconst FN (t = mu): 500 / 1000 tests, 38 failures, 21 s
+    mulconst FN (t = mu): 550 / 1000 tests, 40 failures, 23 s
+    mulconst FN (t = mu): 600 / 1000 tests, 42 failures, 25 s
+    mulconst FN (t = mu): 650 / 1000 tests, 44 failures, 27 s
+    mulconst FN (t = mu): 700 / 1000 tests, 49 failures, 30 s
+    mulconst FN (t = mu): 750 / 1000 tests, 52 failures, 32 s
+    mulconst FN (t = mu): 800 / 1000 tests, 55 failures, 34 s
+    mulconst FN (t = mu): 850 / 1000 tests, 61 failures, 36 s
+    mulconst FN (t = mu): 900 / 1000 tests, 65 failures, 38 s
+    mulconst FN (t = mu): 950 / 1000 tests, 69 failures, 40 s
+    mulconst FN (t = mu): 1000 / 1000 tests, 73 failures, 42 s
+  n=1400 q=2^32 kappa=256 key 3 mulconst FN (t = mu)      failures 73/1000 (rate 0.073, 95% CI [0.0585, 0.0908])  bound 8.932e-02  max|e_Delta| 2^14.1  Dec 20/20  (42 s)
+    mulconst FP (delta = random): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = random): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = random): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = random): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 3 mulconst FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^14.2  Dec 4/4  (8 s)
+    mulconst FP (delta = half): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = half): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = half): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = half): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 3 mulconst FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^13.8  Dec 4/4  (8 s)
+    mulconst FP (delta = one): 50 / 200 tests, 0 failures, 2 s
+    mulconst FP (delta = one): 100 / 200 tests, 0 failures, 4 s
+    mulconst FP (delta = one): 150 / 200 tests, 0 failures, 6 s
+    mulconst FP (delta = one): 200 / 200 tests, 0 failures, 8 s
+  n=1400 q=2^32 kappa=256 key 3 mulconst FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^13.7  Dec 4/4  (8 s)
+    mul FN (t = mu): 50 / 1000 tests, 50 failures, 3 s
+    mul FN (t = mu): 100 / 1000 tests, 100 failures, 5 s
+    mul FN (t = mu): 150 / 1000 tests, 150 failures, 8 s
+    mul FN (t = mu): 200 / 1000 tests, 200 failures, 10 s
+    mul FN (t = mu): 250 / 1000 tests, 250 failures, 13 s
+    mul FN (t = mu): 300 / 1000 tests, 300 failures, 15 s
+    mul FN (t = mu): 350 / 1000 tests, 350 failures, 18 s
+    mul FN (t = mu): 400 / 1000 tests, 400 failures, 20 s
+    mul FN (t = mu): 450 / 1000 tests, 450 failures, 23 s
+    mul FN (t = mu): 500 / 1000 tests, 500 failures, 25 s
+    mul FN (t = mu): 550 / 1000 tests, 550 failures, 28 s
+    mul FN (t = mu): 600 / 1000 tests, 600 failures, 30 s
+    mul FN (t = mu): 650 / 1000 tests, 650 failures, 33 s
+    mul FN (t = mu): 700 / 1000 tests, 700 failures, 35 s
+    mul FN (t = mu): 750 / 1000 tests, 750 failures, 38 s
+    mul FN (t = mu): 800 / 1000 tests, 800 failures, 40 s
+    mul FN (t = mu): 850 / 1000 tests, 850 failures, 43 s
+    mul FN (t = mu): 900 / 1000 tests, 900 failures, 45 s
+    mul FN (t = mu): 950 / 1000 tests, 950 failures, 48 s
+    mul FN (t = mu): 1000 / 1000 tests, 1000 failures, 50 s
+  n=1400 q=2^32 kappa=256 key 3 mul      FN (t = mu)      failures 1000/1000 (rate 1, 95% CI [0.996, 1])  bound 1.000e+00  max|e_Delta| 2^23.5  Dec 20/20  (50 s)
+    mul FP (delta = random): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = random): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = random): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = random): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 3 mul      FP (delta = random) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^23.5  Dec 4/4  (10 s)
+    mul FP (delta = half): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = half): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = half): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = half): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 3 mul      FP (delta = half) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^23.5  Dec 4/4  (10 s)
+    mul FP (delta = one): 50 / 200 tests, 0 failures, 3 s
+    mul FP (delta = one): 100 / 200 tests, 0 failures, 5 s
+    mul FP (delta = one): 150 / 200 tests, 0 failures, 8 s
+    mul FP (delta = one): 200 / 200 tests, 0 failures, 10 s
+  n=1400 q=2^32 kappa=256 key 3 mul      FP (delta = one) failures 0/200 (rate 0, 95% CI [0, 0.0188])  bound 2^-128.0  max|e_Delta| 2^23.5  Dec 4/4  (10 s)
+  pooled over 3 keys (n = 1400, q = 2^32, kappa = 256), 14.2 min:
+    fresh    FN (t = mu)      28/3000 (95% CI [0.00647, 0.0135])
+    fresh    FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    fresh    FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    fresh    FP (delta = one) 0/600 (95% CI [0, 0.00636])
+    add      FN (t = mu)      34/3000 (95% CI [0.00812, 0.0158])
+    add      FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    add      FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    add      FP (delta = one) 0/600 (95% CI [0, 0.00636])
+    mulconst FN (t = mu)      119/3000 (95% CI [0.0333, 0.0473])
+    mulconst FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    mulconst FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    mulconst FP (delta = one) 0/600 (95% CI [0, 0.00636])
+    mul      FN (t = mu)      2700/3000 (95% CI [0.889, 0.91])
+    mul      FP (delta = random) 0/600 (95% CI [0, 0.00636])
+    mul      FP (delta = half) 0/600 (95% CI [0, 0.00636])
+    mul      FP (delta = one) 0/600 (95% CI [0, 0.00636])
+
+written: results_1212/errors_n1400.csv

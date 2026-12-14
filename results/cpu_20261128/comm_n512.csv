@@ -1,0 +1,31 @@
+n,L,kappa,ell,m,item,bytes
+512,16,128,10,8492,ciphertext_c,8421408
+512,16,128,10,8492,"Delta_helper_j (P_j, Sigma, c_t, id, tag)",8700528
+512,16,128,10,8492,"Delta_CSP (id, h)",32
+512,16,128,10,8492,w_j,256
+512,16,128,10,8492,offline user->helpers (all ell),87005280
+512,16,128,10,8492,online CSP->helpers (all ell),84214080
+512,16,128,10,8492,online helpers->CSP (all ell),2560
+512,16,128,10,8492,baseline user-decrypt CSP->user,16416
+512,16,128,10,8492,baseline threshold-decrypt CSP->helpers (all ell),164160
+512,16,128,10,8492,baseline threshold-decrypt helpers->CSP (all ell),320
+512,32,128,10,16702,ciphertext_c,33685632
+512,32,128,10,16702,"Delta_helper_j (P_j, Sigma, c_t, id, tag)",34276656
+512,32,128,10,16702,"Delta_CSP (id, h)",32
+512,32,128,10,16702,w_j,512
+512,32,128,10,16702,offline user->helpers (all ell),342766560
+512,32,128,10,16702,online CSP->helpers (all ell),336856320
+512,32,128,10,16702,online helpers->CSP (all ell),5120
+512,32,128,10,16702,baseline user-decrypt CSP->user,65664
+512,32,128,10,16702,baseline threshold-decrypt CSP->helpers (all ell),656640
+512,32,128,10,16702,baseline threshold-decrypt helpers->CSP (all ell),1280
+512,64,128,10,33120,ciphertext_c,134742528
+512,64,128,10,33120,"Delta_helper_j (P_j, Sigma, c_t, id, tag)",136055856
+512,64,128,10,33120,"Delta_CSP (id, h)",32
+512,64,128,10,33120,w_j,1024
+512,64,128,10,33120,offline user->helpers (all ell),1360558560
+512,64,128,10,33120,online CSP->helpers (all ell),1347425280
+512,64,128,10,33120,online helpers->CSP (all ell),10240
+512,64,128,10,33120,baseline user-decrypt CSP->user,262656
+512,64,128,10,33120,baseline threshold-decrypt CSP->helpers (all ell),2626560
+512,64,128,10,33120,baseline threshold-decrypt helpers->CSP (all ell),5120

@@ -1,0 +1,11 @@
+n,L,kappa,ell,m,item,bytes
+2900,64,256,10,185956,ciphertext_c,4308890112
+2900,64,256,10,185956,"Delta_helper_j (P_j, Sigma, c_t, id, tag)",4322257968
+2900,64,256,10,185956,"Delta_CSP (id, h)",32
+2900,64,256,10,185956,w_j,2048
+2900,64,256,10,185956,offline user->helpers (all ell),43222579680
+2900,64,256,10,185956,online CSP->helpers (all ell),43088901120
+2900,64,256,10,185956,online helpers->CSP (all ell),20480
+2900,64,256,10,185956,baseline user-decrypt CSP->user,1485312
+2900,64,256,10,185956,baseline threshold-decrypt CSP->helpers (all ell),14853120
+2900,64,256,10,185956,baseline threshold-decrypt helpers->CSP (all ell),5120

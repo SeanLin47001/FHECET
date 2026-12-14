@@ -1,0 +1,58 @@
+L = 16 (n = 8, N = 144, m = 416)
+  [ok] sk^T A = e^T
+  [ok] sum of shares = sk
+  [ok] exact product with a ternary matrix
+  [ok] exact vector-matrix product mod q
+  [ok] Dec(Enc(mu)) = mu for mu in Z_q
+  [ok] Add
+  [ok] Mul with mu_1 in {0, 1}
+  [ok] Mul(c, G) = c, that is, G G^{-1}(c) = c and c G^{-1}(G) = c
+  [ok] G G^{-1}(c2) = c2 for the explicit bit decomposition
+  [ok] Mul agrees with c1 G^{-1}(c2) computed with uint64 arithmetic
+  [ok] Lemma 1: noise of a fresh ciphertext at most m B
+  [ok] Lemma 2(c): noise after Mul by alpha G at most L B_1
+  [ok] Mul by a constant via alpha G
+  [ok] mul_const agrees with the general Mul
+  [ok] rounding with ties rounded up
+  [ok] rank test over Z_2
+L = 32 (n = 8, N = 288, m = 562)
+  [ok] sk^T A = e^T
+  [ok] sum of shares = sk
+  [ok] exact product with a ternary matrix
+  [ok] exact vector-matrix product mod q
+  [ok] Dec(Enc(mu)) = mu for mu in Z_q
+  [ok] Add
+  [ok] Mul with mu_1 in {0, 1}
+  [ok] Mul(c, G) = c, that is, G G^{-1}(c) = c and c G^{-1}(G) = c
+  [ok] G G^{-1}(c2) = c2 for the explicit bit decomposition
+  [ok] Mul agrees with c1 G^{-1}(c2) computed with uint64 arithmetic
+  [ok] Lemma 1: noise of a fresh ciphertext at most m B
+  [ok] Lemma 2(c): noise after Mul by alpha G at most L B_1
+  [ok] Mul by a constant via alpha G
+  [ok] mul_const agrees with the general Mul
+  [ok] rounding with ties rounded up
+  [ok] rank test over Z_2
+  [ok] Test: True for t = mu, False for three t != mu
+  [ok] a parameter set cannot be used twice
+  [ok] a parameter set with a wrong tag is rejected
+L = 64 (n = 8, N = 576, m = 852)
+  [ok] sk^T A = e^T
+  [ok] sum of shares = sk
+  [ok] exact product with a ternary matrix
+  [ok] exact vector-matrix product mod q
+  [ok] Dec(Enc(mu)) = mu for mu in Z_q
+  [ok] Add
+  [ok] Mul with mu_1 in {0, 1}
+  [ok] Mul(c, G) = c, that is, G G^{-1}(c) = c and c G^{-1}(G) = c
+  [ok] G G^{-1}(c2) = c2 for the explicit bit decomposition
+  [ok] Mul agrees with c1 G^{-1}(c2) computed with uint64 arithmetic
+  [ok] Lemma 1: noise of a fresh ciphertext at most m B
+  [ok] Lemma 2(c): noise after Mul by alpha G at most L B_1
+  [ok] Mul by a constant via alpha G
+  [ok] mul_const agrees with the general Mul
+  [ok] rounding with ties rounded up
+  [ok] rank test over Z_2
+  [ok] Test: True for t = mu, False for three t != mu
+  [ok] a parameter set cannot be used twice
+  [ok] a parameter set with a wrong tag is rejected
+SELFTEST PASSED

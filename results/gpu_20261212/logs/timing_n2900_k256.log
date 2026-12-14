@@ -1,0 +1,52 @@
+choosing the configuration of the int8 products (every candidate runs in its own process):
+  right factor column-major, inner dimension in one piece, 4096 columns per block: exact for all 11 products (largest 2912 x 185960 x 4096: 150 x 10^12 int8 operations/s)
+environment: {"time": "2026-12-12T15:03:20", "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39", "machine": "x86_64", "processor": "x86_64", "cpu_count": 64, "python": "3.12.3", "numpy": "2.5.5", "threads_env": {"OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null, "MKL_NUM_THREADS": null}, "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz", "Thread(s) per core": "2", "Core(s) per socket": "16", "Socket(s)": "2", "MemTotal": "197675120 kB", "blas": "scipy-openblas", "torch": "2.15.0+cu132", "torch_cuda": "13.2", "gpu": "NVIDIA RTX A6000", "gpu_capability": "8.6", "gpu_memory_total_GB": 50.9, "gpu_memory_free_GB": 50.54, "gemm": "int8 tensor cores (torch._int_mm), right factor column-major, inner dimension in one piece, 4096 columns per block", "gemm_probe_tops": 149.69411825844256, "block_cols": 4096, "cpu_threads_for_hashing": 32, "loadavg": [2.13037109375, 0.9609375, 0.72021484375], "nvidia_smi": {"gpu": "NVIDIA RTX A6000, 595.91.07, 348 MiB, 49140 MiB, 6 %", "processes": "2055766, python3, 338 MiB"}}
+
+=== timing: n = 2900, q = 2^64, N = 185664, m = 185956, ell = 10, kappa = 256, r = 1 ===
+  GPU memory: about 23.3 GB needed at the peak, 50.5 GB free of 50.9 GB
+  repetition 1 of 6 (warm-up) done in 100 s (Enc 11.9 s, Mul 12.7 s)
+  repetition 2 of 6 done in 99 s (Enc 12.0 s, Mul 12.8 s)
+  repetition 3 of 6 done in 100 s (Enc 12.0 s, Mul 12.7 s)
+  repetition 4 of 6 done in 100 s (Enc 12.0 s, Mul 12.8 s)
+  repetition 5 of 6 done in 100 s (Enc 12.0 s, Mul 12.8 s)
+  repetition 6 of 6 done in 101 s (Enc 12.0 s, Mul 12.8 s)
+  Setup                                                median      572.327 ms  mean      572.184  std      0.493  (reps 5)
+  Enc                                                  median    12002.804 ms  mean    12003.043  std     13.083  (reps 5)
+  Dec                                                  median        1.333 ms  mean        1.318  std      0.042  (reps 5)
+  Add                                                  median       19.285 ms  mean       19.285  std      0.030  (reps 5)
+  Mul                                                  median    12800.292 ms  mean    12787.479  std     41.163  (reps 5)
+  MulConst                                             median      820.522 ms  mean      820.473  std      0.092  (reps 5)
+  TestParmGen.masks_and_sigma                          median        4.276 ms  mean        4.276  std      0.018  (reps 10)
+  TestParmGen.reference_hash                           median        2.656 ms  mean        2.656  std      0.011  (reps 10)
+  TestParmGen.enc_t                                    median    12096.609 ms  mean    12097.934  std     44.787  (reps 10)
+  TestParmGen.auth                                     median     5930.938 ms  mean     5927.757  std     38.338  (reps 10)
+  TestParmGen.offline_steps_1_3                        median        6.936 ms  mean        6.931  std      0.023  (reps 10)
+  TestParmGen.total                                    median    18030.653 ms  mean    18032.623  std     12.423  (reps 10)
+  TestTrapGen.verify (one helper)                      median     4296.445 ms  mean     4551.320  std    575.577  (reps 10)
+  TestTrapGen.compute (one helper)                     median       40.658 ms  mean       40.672  std      0.042  (reps 10)
+  TestTrapGen (one helper)                             median     4337.123 ms  mean     4591.993  std    575.562  (reps 10)
+  TestTrapGen (all helpers, sequential)                median    43371.226 ms  mean    45919.925  std   5755.621  (reps 10)
+  Test                                                 median        0.236 ms  mean        0.269  std      0.075  (reps 10)
+  Baseline: user decrypts (Dec + compare)              median        1.595 ms  mean        1.702  std      0.320  (reps 5)
+  Baseline: threshold decryption without smudging      median        3.906 ms  mean        4.001  std      0.260  (reps 5)
+  check: Dec correct (fresh)                           5 / 5
+  check: Dec correct (Add)                             5 / 5
+  check: Dec correct (Mul, mu_1 in {0,1})              5 / 5
+  check: Dec correct (MulConst)                        5 / 5
+  check: Test outcome for t = mu                       5 / 5
+  check: Test outcome for t = mu + 1                   5 / 5
+  GPU memory peak (allocated): 23.11 GB
+  communication (bytes):
+    ciphertext_c                                               4308890112  (4308.890 MB)
+    Delta_helper_j (P_j, Sigma, c_t, id, tag)                  4322257968  (4322.258 MB)
+    Delta_CSP (id, h)                                                  32  (0.000 MB)
+    w_j                                                              2048  (0.002 MB)
+    offline user->helpers (all ell)                           43222579680  (43222.580 MB)
+    online CSP->helpers (all ell)                             43088901120  (43088.901 MB)
+    online helpers->CSP (all ell)                                   20480  (0.020 MB)
+    baseline user-decrypt CSP->user                               1485312  (1.485 MB)
+    baseline threshold-decrypt CSP->helpers (all ell)            14853120  (14.853 MB)
+    baseline threshold-decrypt helpers->CSP (all ell)                5120  (0.005 MB)
+  estimated online latency of one test at 1000 Mbit/s: 349.05 s (helpers in parallel)
+
+written: results_1212/timing_n2900_k256.{csv,json}, comm_n2900_k256.csv

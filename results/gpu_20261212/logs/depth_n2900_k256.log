@@ -1,0 +1,23 @@
+choosing the configuration of the int8 products (every candidate runs in its own process):
+  right factor column-major, inner dimension in one piece, 4096 columns per block: exact for all 11 products (largest 2912 x 185960 x 4096: 150 x 10^12 int8 operations/s)
+environment: {"time": "2026-12-12T15:15:38", "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39", "machine": "x86_64", "processor": "x86_64", "cpu_count": 64, "python": "3.12.3", "numpy": "2.5.5", "threads_env": {"OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null, "MKL_NUM_THREADS": null}, "Model name": "Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz", "Thread(s) per core": "2", "Core(s) per socket": "16", "Socket(s)": "2", "MemTotal": "197675120 kB", "blas": "scipy-openblas", "torch": "2.15.0+cu132", "torch_cuda": "13.2", "gpu": "NVIDIA RTX A6000", "gpu_capability": "8.6", "gpu_memory_total_GB": 50.9, "gpu_memory_free_GB": 50.54, "gemm": "int8 tensor cores (torch._int_mm), right factor column-major, inner dimension in one piece, 4096 columns per block", "gemm_probe_tops": 149.69411825844256, "block_cols": 4096, "cpu_threads_for_hashing": 32, "loadavg": [1.33251953125, 1.7236328125, 1.341796875], "nvidia_smi": {"gpu": "NVIDIA RTX A6000, 595.91.07, 348 MiB, 49140 MiB, 7 %", "processes": "2057337, python3, 338 MiB"}}
+
+=== depth: n = 2900, q = 2^64, N = 185664, m = 185956, kappa = 256, depth 0..3, 3 keys ===
+  GPU memory: about 23.3 GB needed at the peak, 50.5 GB free of 50.9 GB
+  key 1 of 3: |sum e_i| = 0.21 sqrt(m) sigma
+  key 1 depth 0 (1 factors): Dec ok, max|e_Delta| 2^12.3, Theorem 2 bound 9.56e-12 (a priori 7.26e-08), FN 0/200, FP 0/200  (2.3 min)
+  key 1 depth 1 (2 factors): Dec ok, max|e_Delta| 2^23.7, Theorem 2 bound 1.31e-07 (a priori 0.00674), FN 0/200, FP 0/200  (4.8 min)
+  key 1 depth 2 (4 factors): Dec ok, max|e_Delta| 2^40.2, Theorem 2 bound 0.0122 (a priori 1), FN 1/200, FP 0/200  (7.9 min)
+  key 1 depth 3 (8 factors): Dec ok, max|e_Delta| 2^56.7, Theorem 2 bound 1 (a priori 1), FN 200/200, FP 0/200  (11.8 min)
+  key 2 of 3: |sum e_i| = 0.49 sqrt(m) sigma
+  key 2 depth 0 (1 factors): Dec ok, max|e_Delta| 2^12.2, Theorem 2 bound 9.52e-12 (a priori 7.26e-08), FN 0/200, FP 0/200  (2.3 min)
+  key 2 depth 1 (2 factors): Dec ok, max|e_Delta| 2^24.9, Theorem 2 bound 3.04e-07 (a priori 0.00674), FN 0/200, FP 0/200  (4.8 min)
+  key 2 depth 2 (4 factors): Dec ok, max|e_Delta| 2^41.4, Theorem 2 bound 0.0282 (a priori 1), FN 4/200, FP 0/200  (7.9 min)
+  key 2 depth 3 (8 factors): Dec ok, max|e_Delta| 2^57.9, Theorem 2 bound 1 (a priori 1), FN 200/200, FP 0/200  (11.8 min)
+  key 3 of 3: |sum e_i| = 0.31 sqrt(m) sigma
+  key 3 depth 0 (1 factors): Dec ok, max|e_Delta| 2^12.1, Theorem 2 bound 9.58e-12 (a priori 7.26e-08), FN 0/200, FP 0/200  (2.3 min)
+  key 3 depth 1 (2 factors): Dec ok, max|e_Delta| 2^24.3, Theorem 2 bound 1.95e-07 (a priori 0.00674), FN 0/200, FP 0/200  (4.8 min)
+  key 3 depth 2 (4 factors): Dec ok, max|e_Delta| 2^40.8, Theorem 2 bound 0.0181 (a priori 1), FN 1/200, FP 0/200  (7.9 min)
+  key 3 depth 3 (8 factors): Dec ok, max|e_Delta| 2^57.3, Theorem 2 bound 1 (a priori 1), FN 200/200, FP 0/200  (11.8 min)
+
+written: results_1212/depth_n2900_k256.csv
